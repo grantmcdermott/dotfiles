@@ -14,6 +14,7 @@ dotfiles/
 ├── ghostty/        → ~/.config/ghostty/
 ├── claude/         → (not stowed; see below)
 ├── glove80/        → (not stowed; keyboard layout, see glove80/README.md)
+├── gnome/          → (not stowed; run gnome/keybindings.sh)
 └── README.md
 ```
 

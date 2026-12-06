@@ -22,4 +22,9 @@ be managed via dotfiles. Back up and restore via
 | `Alt+k` | Top half |
 | `Alt+j` | Bottom half |
 | `Alt+Shift+h` | Move left |
-| `Cmd+d` | Next display |
+| `Alt+d` | Next display |
+
+GNOME equivalents (same keys, except "Move left", and next display is
+`Alt+d` up / `Alt+Shift+d` down for stacked monitors) are applied by
+[`gnome/keybindings.sh`](../gnome/keybindings.sh), using the Tiling Assistant
+extension for halves and gapped maximize.
