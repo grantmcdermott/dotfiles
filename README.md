@@ -13,6 +13,7 @@ dotfiles/
 ├── nvim/           → ~/.config/nvim/
 ├── ghostty/        → ~/.config/ghostty/
 ├── claude/         → (not stowed; see below)
+├── glove80/        → (not stowed; keyboard layout, see glove80/README.md)
 └── README.md
 ```
 
