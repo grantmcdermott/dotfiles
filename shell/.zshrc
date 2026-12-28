@@ -1,17 +1,11 @@
 
-# Kiro CLI pre block. Keep at the top of this file.
-[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh"
+# Added by Kiro CLI
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="${PATH:+$PATH:}$HOME/.local/bin" ;; esac
 
-# Kiro CLI (macOS only; Amazon's agentic CLI). The block above and the one at
-# the very bottom are written by `kiro-cli integrations install dotfiles`,
-# which scans this file to detect them — so they live here rather than in
-# ~/.zshrc.local, which would just get them re-added on the next update.
-# Kiro also *repositions* them, forcing its pre block first and its post
-# block last, so nothing can be appended after the latter. The `[[ -f ]]`
-# guards make both silent no-ops wherever that path is absent (Linux, or
-# macOS without Kiro installed) — the only cost there is that the failed
-# guard leaves $? = 1, which can tint the first p10k prompt char red until
-# you run a command.
+# Kiro CLI (Amazon's agentic CLI) writes and manages the PATH block above. Keep
+# it here rather than in ~/.zshrc.local, since Kiro may re-add it if missing.
+# Harmless on machines without Kiro. Older versions instead wrote pre/post
+# blocks at the top and bottom of this file; see ce747e0 for details.
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
@@ -38,16 +32,18 @@ source $ZSH/oh-my-zsh.sh
 alias r="arf"
 
 # >>> juliaup initialize >>>
+
 # !! Contents within this block are managed by juliaup !!
-path=("$HOME/.juliaup/bin" $path)
+
+path=("${HOME}/.juliaup/bin" $path)
 export PATH
+# Tab completion for juliaup and julia channel selection
+[ -f "${HOME}/.julia/juliaup/completions/zsh.zsh" ] && source "${HOME}/.julia/juliaup/completions/zsh.zsh"
+
 # <<< juliaup initialize <<<
 
 # Rust
-. "$HOME/.cargo/env"
+[[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
 # Machine-specific overrides (not tracked in git)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
-
-# Kiro CLI post block. Keep at the bottom of this file.
-[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
