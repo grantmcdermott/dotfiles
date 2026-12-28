@@ -12,6 +12,7 @@ dotfiles/
 ├── R/              → ~/.Rprofile, ~/.lintr, ~/.config/arf/
 ├── nvim/           → ~/.config/nvim/
 ├── ghostty/        → ~/.config/ghostty/
+├── tinycast/       → ~/.config/tinycast/ (macOS only)
 ├── claude/         → (not stowed; see below)
 ├── glove80/        → (not stowed; keyboard layout, see glove80/README.md)
 ├── gnome/          → (not stowed; run gnome/keybindings.sh)
@@ -30,7 +31,7 @@ as possible. With that in mind, here are a few design principles that run across
 all of my configs:
 
 - **Vim-style navigation everywhere**, e.g. `Alt+h/j/k/l`
-  for Raycast window halves (macOS), `Ctrl+j`/`Ctrl+k` in Telescope.
+  for Tinycast window halves (macOS), `Ctrl+j`/`Ctrl+k` in Telescope.
 - **Simple and consistent mnemonics**, e.g. in Neovim our Space-leader bindings follow a
   `<Space><noun><verb>` pattern. So `<Space>ff` for **f**ind **f**ile,
   `<Space>gg` for **g**it (lazygit), etc. Full table in
@@ -139,14 +140,14 @@ commands for your OS.
 
 ```bash
 brew install neovim lazygit ripgrep fd stow tree-sitter-cli
-brew install --cask font-meslo-lg-nerd-font ghostty raycast
+brew install --cask font-meslo-lg-nerd-font ghostty tinycast
 ```
 
 Note that `tree-sitter-cli` is the one you want; the `tree-sitter` formula
 installs the library without the binary.
 
-Raycast config lives in its internal database, not in dotfiles; see
-[`raycast/README.md`](raycast/README.md) for the export/import workflow.
+Tinycast also needs `stow tinycast` and a one-time switch in the app; see
+[`tinycast/README.md`](tinycast/README.md).
 
 </details>
 

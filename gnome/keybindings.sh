@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# GNOME window management mirroring Raycast on macOS (see raycast/README.md).
+# GNOME window management mirroring Tinycast on macOS (see tinycast/README.md).
 # Alt is the same physical key on both OSes with my Glove80 layout, so these
 # keep the same muscle memory. GNOME defaults are kept alongside.
 #
@@ -13,7 +13,7 @@ set -euo pipefail
 WM=org.gnome.desktop.wm.keybindings
 TA=org.gnome.shell.extensions.tiling-assistant
 TA_DIR=~/.local/share/gnome-shell/extensions/tiling-assistant@leleat-on-github
-GAP=4  # px, around and between tiled windows (Raycast-style padding)
+GAP=4  # px, around and between tiled windows (matches Tinycast's gap)
 
 declare -A NATIVE=(
   [move-to-center]="['<Alt>c']"
