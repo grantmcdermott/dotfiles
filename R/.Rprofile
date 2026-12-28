@@ -100,3 +100,10 @@ print.data.frame = function(x, ..., topn = 5, nrows = 20) {
 #   btw::btw_mcp_session()
 # }
 
+
+# R.nvim: load nvimcom in rig projects, whose .Renviron overrides the
+# R_DEFAULT_PACKAGES that R.nvim sets. Hook on rvenv so the project library
+# is on .libPaths() first.
+if (nzchar(Sys.getenv("RNVIM_ID"))) {
+  setHook(packageEvent("rvenv", "attach"), function(...) library(nvimcom))
+}
